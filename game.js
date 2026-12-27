@@ -22,12 +22,12 @@ function makeMutant(data,x,z){const g=new THREE.Group(),m=mat(data.color);const 
 function save(){localStorage.mutantCash=String(cash);localStorage.mutantOwned=JSON.stringify(owned)}
 function toast(t){toastEl.textContent=t;toastEl.classList.add("show");setTimeout(()=>toastEl.classList.remove("show"),1700)}
 function updateUI(){cashEl.textContent=Math.floor(cash).toLocaleString("ru-RU");incomeEl.textContent=owned.reduce((s,o)=>s+o.income,0);const d=window.MUTANTS[offerIndex];offerEl.innerHTML='<b>'+d.name+'</b><br>'+d.rarity+'<br>💵 '+d.price+' · +'+d.income+'/с';$("buyBtn").disabled=!nearOffer||cash<d.price}
-function spawnOwned(){for(const b of bases)b.items.forEach(g=>scene.remove(g));bases.forEach(b=>b.items=[]);owned.forEach((o,i)=>{const b=bases[0],x=b.x-3+(i%4)*2,z=b.z-3+Math.floor(i/4)*2;const g=makeMutant(o,x,z);b.items.push(g)})}
-spawnOwned();
+function spawnOwned(){for(const b of bases)b.items.forEach(g=>scene.remove(g));bases.forEach(b=>b.items=[]);owned.forEach((o,i)=>{const b=bases[0],x=b.x-3+(i%4)*2,z=b.z-3+Math.floor(i/4)*2;const g=makeMutant(o,x,z);b.items.push(g)});bases.slice(1).forEach((b,bi)=>{(b.stock||[]).forEach((o,i)=>{const x=b.x-2+(i%2)*2,z=b.z-2+Math.floor(i/2)*2;const g=makeMutant(o,x,z);b.items.push(g)})})}
+bases.slice(1).forEach((b,i)=>{b.stock=[{...window.MUTANTS[(i*2+2)%window.MUTANTS.length]}]});spawnOwned();
 function buy(){const d=window.MUTANTS[offerIndex];if(cash<d.price){toast("Не хватает денег!");return}if(owned.length>=16){toast("База заполнена!");return}cash-=d.price;owned.push({...d});spawnOwned();save();toast("Куплен: "+d.name);offerIndex=(offerIndex+1)%window.MUTANTS.length;updateUI()}
 $("buyBtn").onclick=buy;
 $("lockBtn").onclick=()=>{locked=!locked;$("lockBtn").textContent=locked?"🔓 ОТКРЫТЬ БАЗУ":"🔒 ЗАКРЫТЬ БАЗУ";toast(locked?"База закрыта":"База открыта")};
-$("stealBtn").onclick=()=>{if(locked){toast("Твоя база закрыта. Открой её!");return}if(owned.length===0){toast("Пока нечего красть");return}if(cash<100){toast("Нужно 100💵 для вылазки");return}cash-=100;const stolen=owned.pop();toast("Ты вынес мутанта: "+stolen.name+"!");spawnOwned();save();updateUI()};
+$("stealBtn").onclick=()=>{let target=null,best=999;for(const b of bases.slice(1)){const d=dist(player.position,b);if(d<best){best=d;target=b}}if(!target||best>9){toast("Подойди к чужой базе!");return}if(locked){toast("Сначала открой свою базу");return}if(!target.stock||!target.stock.length){toast("На этой базе пусто");return}const stolen=target.stock.pop();owned.push(stolen);spawnOwned();save();updateUI();toast("Украден мутант: "+stolen.name+"!")};
 function dist(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
 let keys={};addEventListener("keydown",e=>keys[e.key.toLowerCase()]=true);addEventListener("keyup",e=>keys[e.key.toLowerCase()]=false);
 let joy={x:0,y:0},drag=false,lastX=0,lastY=0;const joyEl=$("joy"),stick=$("stick");
