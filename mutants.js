@@ -1,12 +1,1 @@
-window.MUTANTS=[
-{name:"Желейчик",rarity:"Обычный",price:100,income:2,color:0x57e6b5,scale:1},
-{name:"Колюч",rarity:"Обычный",price:180,income:4,color:0x91d94b,scale:1.05},
-{name:"Пузырь",rarity:"Обычный",price:250,income:5,color:0x54c9ff,scale:.95},
-{name:"Огнепуз",rarity:"Редкий",price:500,income:12,color:0xff7545,scale:1.15},
-{name:"Ледыш",rarity:"Редкий",price:750,income:18,color:0x8eeaff,scale:1.1},
-{name:"Токсик",rarity:"Эпический",price:1400,income:40,color:0x9dff39,scale:1.2},
-{name:"Громыч",rarity:"Эпический",price:2200,income:65,color:0xffdf45,scale:1.25},
-{name:"Теневик",rarity:"Легендарный",price:5000,income:160,color:0x9a72ff,scale:1.35},
-{name:"Кристалл",rarity:"Легендарный",price:8500,income:260,color:0x55fff0,scale:1.4},
-{name:"Космозавр",rarity:"Секретный",price:25000,income:900,color:0xff65c8,scale:1.65}
-];
+window.MUTANTS=[{name:"Желейчик",rarity:"ОБЫЧНЫЙ",price:100,income:2,color:0x57e6b5,scale:1,weight:38},{name:"Колюч",rarity:"ОБЫЧНЫЙ",price:180,income:4,color:0x91d94b,scale:1.05,weight:28},{name:"Пузырь",rarity:"ОБЫЧНЫЙ",price:250,income:5,color:0x54c9ff,scale:.95,weight:22},{name:"Огнепуз",rarity:"РЕДКИЙ",price:500,income:12,color:0xff7545,scale:1.15,weight:15},{name:"Ледыш",rarity:"РЕДКИЙ",price:750,income:18,color:0x8eeaff,scale:1.1,weight:12},{name:"Токсик",rarity:"ЭПИЧЕСКИЙ",price:1400,income:40,color:0x9dff39,scale:1.2,weight:8},{name:"Громыч",rarity:"ЭПИЧЕСКИЙ",price:2200,income:65,color:0xffdf45,scale:1.25,weight:6},{name:"Теневик",rarity:"ЛЕГЕНДАРНЫЙ",price:5000,income:160,color:0x9a72ff,scale:1.35,weight:3},{name:"Кристалл",rarity:"ЛЕГЕНДАРНЫЙ",price:8500,income:260,color:0x55fff0,scale:1.4,weight:2},{name:"Космозавр",rarity:"СЕКРЕТНЫЙ",price:25000,income:900,color:0xff65c8,scale:1.65,weight:1}];
